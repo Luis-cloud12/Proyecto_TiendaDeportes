@@ -1,5 +1,5 @@
 # Proyecto_TiendaDeportes
-FitStyle (Stardust Crusaders) — Tienda Web de Ropa Deportiva
+Stardust Crusaders — Tienda Web de Ropa Deportiva
 
 Aplicación web interactiva de comercio electrónico orientada a la exploración, selección y compra de ropa, calzado y accesorios deportivos, desarrollada como Proyecto Integrador Individual para las materias de Aplicación Web y Análisis y Diseño de Software.
 
@@ -7,7 +7,7 @@ Autor: Luis Amauri Alejandres Miranda
 
 Repositorio: https://github.com/Luis-cloud12/Proyecto_TiendaDeportes
 
-Sitio en producción (Vercel): (Pega aquí tu enlace público de Vercel al finalizar el despliegue)
+Sitio en producción: 
 
 Tecnologías Utilizadas
 
@@ -18,8 +18,6 @@ CSS3: Maquetación responsiva con CSS Grid y Flexbox, variables nativas en :root
 JavaScript (ES6+): Renderizado dinámico del catálogo, búsqueda y filtrado en tiempo real, gestión del carrito en pantalla lateral, cálculo automático de subtotales y cupones, validaciones de formularios, notificaciones flotantes y persistencia de datos mediante localStorage.
 
 Git y GitHub: Control de versiones y alojamiento del código fuente.
-
-Vercel: Despliegue continuo en la nube con certificado SSL.
 
 Funcionalidades Implementadas (Segunda Etapa)
 
