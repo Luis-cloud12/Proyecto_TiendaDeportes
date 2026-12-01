@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStyle - Ropa Deportiva</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Stardust Crusaders</div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#promociones">Promociones</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#direcciones">Direcciones</a></li>
+                <li><a href="#pedidos">Mis Pedidos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#cuenta" id="navCuenta">Iniciar Sesión</a></li>
+                <li><button type="button" id="btnAbrirCarrito" class="btn-chico">Carrito (<span id="navContador">0</span>)</button></li>
+                <li><button type="button" id="modo" class="btn-chico">Modo oscuro</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="overlayCarrito" class="overlay-carrito"></div>
+
+    <aside id="carritoLateral" class="carrito-lateral" aria-label="Carrito de compra">
+        <div class="carrito-lateral-header">
+            <h2>Carrito de Compra</h2>
+            <button type="button" id="btnCerrarCarrito" class="btn-cerrar-drawer" title="Cerrar carrito">&times;</button>
+        </div>
+
+        <div class="carrito-lateral-body">
+            <p id="mensajeCarritoVacio" class="texto-vacio">Tu carrito está vacío. Agrega productos desde el catálogo.</p>
+
+            <div id="listaCarrito" class="lista-items-carrito"></div>
+
+            <div class="cupon-box">
+                <input type="text" id="inputCupon" placeholder="Código promocional (ej. RUN20)">
+                <button type="button" id="btnAplicarCupon" class="btn-chico">Aplicar cupón</button>
+            </div>
+            <p id="mensajeCupon" class="mensaje-form"></p>
+
+            <div class="resumen-totales">
+                <p>Subtotal: <strong id="subtotalCarrito">$0.00 MXN</strong></p>
+                <p>Descuento: <strong id="descuentoCarrito">$0.00 MXN</strong></p>
+                <p class="total-final">Total a pagar: <strong id="totalPagar">$0.00 MXN</strong></p>
+            </div>
+
+            <div class="botones-carrito">
+                <button type="button" id="btnMostrarPago" class="btn">Realizar Pago</button>
+                <button type="button" id="btnMostrarCancelar" class="btn btn-eliminar">Cancelar Compra</button>
+            </div>
+
+            <form id="formPago" class="formulario form-drawer" style="display: none;" novalidate>
+                <h3>Finalizar y Pagar Pedido</h3>
+                <div class="campo">
+                    <label for="selectDireccionGuardada">Seleccionar dirección guardada:</label>
+                    <select id="selectDireccionGuardada">
+                        <option value="">-- Escribir dirección manual o elegir guardada --</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="direccionEnvio">Dirección de envío:</label>
+                    <input type="text" id="direccionEnvio" placeholder="Calle, número, colonia, municipio y CP">
+                </div>
+                <div class="campo">
+                    <label for="numTarjeta">Número de tarjeta (16 dígitos):</label>
+                    <input type="text" id="numTarjeta" maxlength="16" placeholder="1234567812345678">
+                </div>
+                <div class="campo-doble">
+                    <div class="campo">
+                        <label for="vigencia">Vigencia:</label>
+                        <input type="text" id="vigencia" maxlength="5" placeholder="MM/AA">
+                    </div>
+                    <div class="campo">
+                        <label for="cvv">CVV:</label>
+                        <input type="password" id="cvv" maxlength="3" placeholder="123">
+                    </div>
+                </div>
+                <button type="submit" class="btn">Confirmar Pago</button>
+                <p id="respuestaPago" class="mensaje-form"></p>
+            </form>
+
+            <form id="formCancelar" class="formulario form-drawer" style="display: none;" novalidate>
+                <h3>Cancelar Compra</h3>
+                <div class="campo">
+                    <label for="folio">Número de folio (registrado en Mis Pedidos):</label>
+                    <input type="text" id="folio" placeholder="Ej. FS-1024">
+                </div>
+                <div class="campo">
+                    <label for="correoCompra">Correo electrónico de compra:</label>
+                    <input type="email" id="correoCompra" placeholder="correo@ejemplo.com">
+                </div>
+                <div class="campo">
+                    <label for="telefono">Número de teléfono:</label>
+                    <input type="tel" id="telefono" maxlength="10" placeholder="10 dígitos">
+                </div>
+                <div class="campo">
+                    <label for="motivo">Motivo de cancelación:</label>
+                    <textarea id="motivo" rows="3" placeholder="Describe el motivo de tu cancelación"></textarea>
+                </div>
+                <button type="submit" class="btn">Confirmar Cancelación</button>
+                <p id="respuestaCancelar" class="mensaje-form"></p>
+            </form>
+        </div>
+    </aside>
+
+    <main>
+        <section id="inicio" class="inicio">
+            <div class="inicio-contenido">
+                <h1>SUPERA TUS LÍMITES</h1>
+                <p>Ropa de alto rendimiento para quienes no se rinden.</p>
+                <a href="#catalogo" class="btn">Comprar Ahora</a>
+            </div>
+        </section>
+
+        <section id="promociones">
+            <h2>Ofertas y Promociones</h2>
+            <div class="grid-promociones">
+                <article class="promo-card">
+                    <h3>20% de descuento en Running</h3>
+                    <p>Usa el código: <strong>RUN20</strong> al finalizar tu compra.</p>
+                </article>
+                <article class="promo-card">
+                    <h3>Envío Gratis</h3>
+                    <p>En todos los pedidos mayores a $300.00 MXN a todo el país.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="catalogo" class="catalogo-tallas">
+            <h2>Catálogo de Productos</h2>
+
+            <div class="carrito-box">
+                <span>Artículos en tu carrito: <strong id="contador">0</strong></span>
+                <span>Favoritos guardados: <strong id="contadorFavoritos">0</strong></span>
+                <button type="button" id="btnVerCarritoCatalogo" class="btn-chico">Abrir carrito</button>
+            </div>
+
+            <div class="barra-filtros">
+                <input type="text" id="buscadorProductos" placeholder="Buscar producto por nombre o descripción...">
+                <div class="botones-categoria">
+                    <button type="button" class="btn-chico btn-filtro activo" data-cat="Todos">Todos</button>
+                    <button type="button" class="btn-chico btn-filtro" data-cat="Playeras">Playeras</button>
+                    <button type="button" class="btn-chico btn-filtro" data-cat="Pantalones">Pantalones</button>
+                    <button type="button" class="btn-chico btn-filtro" data-cat="Sudaderas">Sudaderas</button>
+                    <button type="button" class="btn-chico btn-filtro" data-cat="Calzado">Calzado</button>
+                    <button type="button" class="btn-chico btn-filtro" data-cat="Accesorios">Accesorios</button>
+                    <button type="button" id="btnSoloFavoritos" class="btn-chico btn-fav-filtro">Solo Favoritos</button>
+                </div>
+            </div>
+
+            <div id="gridProductos" class="grid-productos"></div>
+
+            <div class="vista-rapida">
+                <h3>Vista Rápida de Colección</h3>
+                <img id="imagen" src="img/img2.png" alt="Producto destacado">
+                <button id="btnImagen" class="btn">Cambiar imagen</button>
+            </div>
+
+            <div class="contenedor-tallas">
+                <h2>Guía de Tallas</h2>
+                <button id="btnOcultar" class="btn-chico">Ocultar</button>
+                <div id="texto">
+                    <p>Encuentra tu medida perfecta antes de ordenar.</p>
+                    <table class="tabla-tallas">
+                        <thead>
+                            <tr>
+                                <th>Talla</th>
+                                <th>Pecho (cm)</th>
+                                <th>Cintura (cm)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>S</td>
+                                <td>86 - 91</td>
+                                <td>71 - 76</td>
+                            </tr>
+                            <tr>
+                                <td>M</td>
+                                <td>96 - 101</td>
+                                <td>81 - 86</td>
+                            </tr>
+                            <tr>
+                                <td>L</td>
+                                <td>106 - 111</td>
+                                <td>91 - 96</td>
+                            </tr>
+                            <tr>
+                                <td>XL</td>
+                                <td>116 - 121</td>
+                                <td>101 - 106</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="direcciones">
+            <h2>Mis Direcciones de Envío</h2>
+            <div class="grid-doble-seccion">
+                <form id="formDireccion" class="formulario" novalidate>
+                    <h3>Registrar Nueva Dirección</h3>
+                    <div class="campo">
+                        <label for="dirAlias">Alias (ej. Casa, Trabajo):</label>
+                        <input type="text" id="dirAlias" placeholder="Casa">
+                    </div>
+                    <div class="campo-doble">
+                        <div class="campo">
+                            <label for="dirPais">País:</label>
+                            <input type="text" id="dirPais" value="México" placeholder="México">
+                        </div>
+                        <div class="campo">
+                            <label for="dirCP">Código Postal:</label>
+                            <input type="text" id="dirCP" maxlength="5" placeholder="60950">
+                        </div>
+                    </div>
+                    <div class="campo-doble">
+                        <div class="campo">
+                            <label for="dirMunicipio">Municipio:</label>
+                            <input type="text" id="dirMunicipio" placeholder="Lázaro Cárdenas">
+                        </div>
+                        <div class="campo">
+                            <label for="dirColonia">Colonia:</label>
+                            <input type="text" id="dirColonia" placeholder="Centro">
+                        </div>
+                    </div>
+                    <div class="campo">
+                        <label for="dirCalle">Calle y número:</label>
+                        <input type="text" id="dirCalle" placeholder="Av. Melchor Ocampo #120">
+                    </div>
+                    <div class="campo">
+                        <label for="dirRef">Referencias del domicilio:</label>
+                        <input type="text" id="dirRef" placeholder="Portón negro frente al parque">
+                    </div>
+                    <button type="submit" class="btn">Guardar Dirección</button>
+                    <p id="respuestaDireccion" class="mensaje-form"></p>
+                </form>
+
+                <div class="contenedor-lista">
+                    <h3>Direcciones Guardadas</h3>
+                    <p id="sinDirecciones">Aún no tienes direcciones registradas.</p>
+                    <div id="listaDirecciones" class="lista-tarjetas"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pedidos">
+            <h2>Mis Pedidos y Estadísticas</h2>
+            <div class="contenedor-carrito">
+                <div class="grid-estadisticas">
+                    <div class="stat-card">
+                        <span class="stat-numero" id="statTotalPedidos">0</span>
+                        <span class="stat-etiqueta">Pedidos Totales</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-numero" id="statActivos">0</span>
+                        <span class="stat-etiqueta">Pedidos Activos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-numero" id="statCancelados">0</span>
+                        <span class="stat-etiqueta">Cancelados</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-numero" id="statMontoTotal">$0</span>
+                        <span class="stat-etiqueta">Total Invertido</span>
+                    </div>
+                </div>
+
+                <p id="sinPedidos">No hay compras registradas todavía. Realiza un pedido desde el carrito para generar su folio.</p>
+
+                <table class="tabla-tallas" id="tablaPedidos" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Folio</th>
+                            <th>Fecha</th>
+                            <th>Artículos</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaPedidos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="cuenta">
+            <h2 id="tituloCuenta">Iniciar Sesión</h2>
+
+            <form id="formLogin" class="formulario" novalidate>
+                <div class="campo">
+                    <label for="correoLogin">Correo electrónico:</label>
+                    <input type="email" id="correoLogin" placeholder="usuario@ejemplo.com">
+                </div>
+                <div class="campo">
+                    <label for="passLogin">Contraseña:</label>
+                    <input type="password" id="passLogin" placeholder="Mínimo 6 caracteres">
+                </div>
+                <button type="submit" class="btn">Ingresar</button>
+                <p id="respuestaLogin" class="mensaje-form"></p>
+
+                <div class="acciones-cuenta">
+                    <span>¿No tienes cuenta?</span>
+                    <button type="button" id="btnMostrarRegistro" class="btn-chico">Registrarse</button>
+                </div>
+            </form>
+
+            <form id="formRegistro" class="formulario" style="display: none;" novalidate>
+                <div class="campo">
+                    <label for="regNombre">Nombre:</label>
+                    <input type="text" id="regNombre" placeholder="Tu nombre">
+                </div>
+                <div class="campo">
+                    <label for="regCorreo">Correo electrónico:</label>
+                    <input type="email" id="regCorreo" placeholder="correo@ejemplo.com">
+                </div>
+                <div class="campo">
+                    <label for="regEdad">Edad (mayor a 18 años):</label>
+                    <input type="number" id="regEdad" placeholder="Ej. 20">
+                </div>
+                <div class="campo">
+                    <label for="regRegion">Región / Estado:</label>
+                    <input type="text" id="regRegion" placeholder="Ej. Michoacán">
+                </div>
+                <div class="campo">
+                    <label for="regPass">Contraseña:</label>
+                    <input type="password" id="regPass" placeholder="Mínimo 6 caracteres">
+                </div>
+                <button type="submit" class="btn">Crear Cuenta</button>
+                <p id="respuestaRegistro" class="mensaje-form"></p>
+
+                <div class="acciones-cuenta">
+                    <span>¿Ya tienes cuenta?</span>
+                    <button type="button" id="btnMostrarLogin" class="btn-chico">Iniciar Sesión</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="contacto">
+            <h2>Contáctanos</h2>
+            <form id="formulario" class="formulario" novalidate>
+                <div class="campo">
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Mínimo 3 letras">
+                </div>
+                <div class="campo">
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email" name="email" placeholder="correo@ejemplo.com">
+                </div>
+                <div class="campo">
+                    <label for="mensaje">Mensaje o duda:</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje"></textarea>
+                </div>
+                <button type="submit" class="btn">Enviar Mensaje</button>
+                <p id="respuesta" class="mensaje-form"></p>
+            </form>
+        </section>
+    </main>
+
+    <div id="contenedorNotificaciones" class="contenedor-notificaciones"></div>
+
+    <footer>
+        <p>&copy; 2026 Stardust Crusaders. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const carritoLateral = document.getElementById("carritoLateral");
+        const overlayCarrito = document.getElementById("overlayCarrito");
+        const btnAbrirCarrito = document.getElementById("btnAbrirCarrito");
+        const btnVerCarritoCatalogo = document.getElementById("btnVerCarritoCatalogo");
+        const btnCerrarCarrito = document.getElementById("btnCerrarCarrito");
+
+        function abrirCarritoLateral() {
+            carritoLateral.classList.add("abierto");
+            overlayCarrito.classList.add("abierto");
+        }
+
+        function cerrarCarritoLateral() {
+            carritoLateral.classList.remove("abierto");
+            overlayCarrito.classList.remove("abierto");
+        }
+
+        btnAbrirCarrito.addEventListener("click", abrirCarritoLateral);
+        btnVerCarritoCatalogo.addEventListener("click", abrirCarritoLateral);
+        btnCerrarCarrito.addEventListener("click", cerrarCarritoLateral);
+        overlayCarrito.addEventListener("click", cerrarCarritoLateral);
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape" && carritoLateral.classList.contains("abierto")) {
+                cerrarCarritoLateral();
+            }
+        });
+
+        const contenedorNotificaciones = document.getElementById("contenedorNotificaciones");
+
+        function mostrarNotificacion(mensaje) {
+            const aviso = document.createElement("div");
+            aviso.className = "toast-notificacion";
+            aviso.innerText = mensaje;
+            contenedorNotificaciones.appendChild(aviso);
+
+            setTimeout(function() {
+                aviso.classList.add("ocultar");
+                setTimeout(function() {
+                    aviso.remove();
+                }, 300);
+            }, 3200);
+        }
+
+        const btnModo = document.getElementById("modo");
+
+        btnModo.addEventListener("click", function() {
+            document.body.classList.toggle("dark");
+            btnModo.innerText = document.body.classList.contains("dark") ? "Modo claro" : "Modo oscuro";
+        });
+
+        const productosBase = [
+            {
+                id: "p1",
+                nombre: "Camisa de entrenamiento",
+                categoria: "Playeras",
+                precio: 199,
+                descripcion: "Transpirabilidad extrema. Color azul/gris/negro/verde.",
+                imagen: "img/img2.png"
+            },
+            {
+                id: "p2",
+                nombre: "Joggers Pro",
+                categoria: "Pantalones",
+                precio: 250,
+                descripcion: "Comodidad absoluta para entrenar o descansar.",
+                imagen: "img/img1.png"
+            },
+            {
+                id: "p3",
+                nombre: "Tenis para correr Assert 11",
+                categoria: "Calzado",
+                precio: 1467,
+                descripcion: "Amortiguación reactiva en cada paso.",
+                imagen: "img/img3.png"
+            },
+            {
+                id: "p4",
+                nombre: "Playera Dry-Fit Compresión",
+                categoria: "Playeras",
+                precio: 289,
+                descripcion: "Ajuste anatómico de secado rápido para rutinas intensas.",
+                imagen: "img/img4.png"
+            },
+            {
+                id: "p5",
+                nombre: "Tank Top Aero Mesh",
+                categoria: "Playeras",
+                precio: 229,
+                descripcion: "Tejido ultraligero con ventilación trasera para gimnasio.",
+                imagen: "img/img5.png"
+            },
+            {
+                id: "p6",
+                nombre: "Playera Manga Larga Thermal",
+                categoria: "Playeras",
+                precio: 349,
+                descripcion: "Protección térmica ligera ideal para entrenamiento matutino.",
+                imagen: "img/img6.png"
+            },
+            {
+                id: "p7",
+                nombre: "Shorts Running 2 en 1",
+                categoria: "Pantalones",
+                precio: 319,
+                descripcion: "Short exterior ligero con malla interna de soporte y bolsillo.",
+                imagen: "img/img7.png"
+            },
+            {
+                id: "p8",
+                nombre: "Pants Entrenamiento Tapered",
+                categoria: "Pantalones",
+                precio: 429,
+                descripcion: "Corte entallado en tobillo con cierres laterales y cintura elástica.",
+                imagen: "img/img8.png"
+            },
+            {
+                id: "p9",
+                nombre: "Licra Deportiva Compresión",
+                categoria: "Pantalones",
+                precio: 299,
+                descripcion: "Soporte muscular completo con costuras planas antirrozaduras.",
+                imagen: "img/img9.png"
+            },
+            {
+                id: "p10",
+                nombre: "Sudadera Hoodie Tech Fleece",
+                categoria: "Sudaderas",
+                precio: 599,
+                descripcion: "Capucha ajustable y tejido suave que conserva el calor corporal.",
+                imagen: "img/img10.png"
+            },
+            {
+                id: "p11",
+                nombre: "Chamarra Rompevientos Nocturna",
+                categoria: "Sudaderas",
+                precio: 649,
+                descripcion: "Resistente al viento y llovizna con detalles reflejantes.",
+                imagen: "img/img11.png"
+            },
+            {
+                id: "p12",
+                nombre: "Tenis Cross-Training Nitro",
+                categoria: "Calzado",
+                precio: 1699,
+                descripcion: "Suela plana de alta tracción para levantamiento de pesas y HIIT.",
+                imagen: "img/img12.png"
+            },
+            {
+                id: "p13",
+                nombre: "Mochila Gym Duffel 35L",
+                categoria: "Accesorios",
+                precio: 489,
+                descripcion: "Compartimento ventilado para calzado y tela repelente al agua.",
+                imagen: "img/img13.png"
+            }
+        ];
+
+        let carrito = JSON.parse(localStorage.getItem("fitstyle_carrito")) || [];
+        let favoritos = JSON.parse(localStorage.getItem("fitstyle_favoritos")) || [];
+        let direcciones = JSON.parse(localStorage.getItem("fitstyle_direcciones")) || [];
+        let pedidos = JSON.parse(localStorage.getItem("fitstyle_pedidos")) || [];
+        let descuentoActivo = false;
+
+        let categoriaActiva = "Todos";
+        let textoBusqueda = "";
+        let soloFavoritos = false;
+
+        const gridProductos = document.getElementById("gridProductos");
+        const buscadorProductos = document.getElementById("buscadorProductos");
+        const botonesFiltro = document.querySelectorAll(".btn-filtro");
+        const btnSoloFavoritos = document.getElementById("btnSoloFavoritos");
+        const contadorFavoritos = document.getElementById("contadorFavoritos");
+
+        function renderizarCatalogo() {
+            gridProductos.innerHTML = "";
+
+            const filtrados = productosBase.filter(function(prod) {
+                const coincideCat = (categoriaActiva === "Todos") || (prod.categoria === categoriaActiva);
+                const coincideTexto = prod.nombre.toLowerCase().includes(textoBusqueda) ||
+                                      prod.descripcion.toLowerCase().includes(textoBusqueda);
+                const coincideFav = !soloFavoritos || favoritos.includes(prod.id);
+                return coincideCat && coincideTexto && coincideFav;
+            });
+
+            if (filtrados.length === 0) {
+                gridProductos.innerHTML = "<p>No se encontraron productos con ese filtro.</p>";
+            }
+
+            filtrados.forEach(function(prod) {
+                const esFav = favoritos.includes(prod.id);
+                const totalProductoEnCarrito = carrito
+                    .filter(function(item) { return item.id === prod.id; })
+                    .reduce(function(acc, item) { return acc + item.cantidad; }, 0);
+
+                const respaldo = prod.categoria === "Calzado"
+                    ? "img/img3.png"
+                    : (prod.categoria === "Pantalones" ? "img/img1.png" : "img/img2.png");
+
+                let opcionesTalla =
+                    "<option value='S'>S</option>" +
+                    "<option value='M' selected>M</option>" +
+                    "<option value='L'>L</option>" +
+                    "<option value='XL'>XL</option>";
+
+                if (prod.categoria === "Calzado") {
+                    opcionesTalla =
+                        "<option value='25'>25 MX</option>" +
+                        "<option value='26'>26 MX</option>" +
+                        "<option value='27' selected>27 MX</option>" +
+                        "<option value='28'>28 MX</option>";
+                } else if (prod.categoria === "Accesorios") {
+                    opcionesTalla = "<option value='Unitalla' selected>Unitalla</option>";
+                }
+
+                const card = document.createElement("article");
+                card.className = "card";
+                card.innerHTML =
+                    "<div class='card-top-bar'>" +
+                        "<span class='badge-cat'>" + prod.categoria + "</span>" +
+                        "<button type='button' class='btn-fav " + (esFav ? "activo" : "") + "' data-id='" + prod.id + "'>" +
+                            (esFav ? "♥ Favorito" : "♡ Favorito") +
+                        "</button>" +
+                    "</div>" +
+                    "<img src='" + prod.imagen + "' alt='" + prod.nombre + "' onerror=\"this.onerror=null;this.src='" + respaldo + "';\">" +
+                    "<h3>" + prod.nombre + "</h3>" +
+                    "<p>" + prod.descripcion + "</p>" +
+                    "<p class='precio'>$" + prod.precio.toFixed(2) + " MXN</p>" +
+                    "<div class='selector-talla-box'>" +
+                        "<label>Talla: </label>" +
+                        "<select class='select-talla'>" + opcionesTalla + "</select>" +
+                    "</div>" +
+                    "<div class='controles-producto'>" +
+                        "<button type='button' class='btn-chico btn-eliminar' data-id='" + prod.id + "'>Eliminar</button>" +
+                        "<span class='cantidad-producto'>" + totalProductoEnCarrito + "</span>" +
+                        "<button type='button' class='btn-chico btn-agregar' data-id='" + prod.id + "'>Agregar</button>" +
+                    "</div>";
+
+                gridProductos.appendChild(card);
+            });
+
+            contadorFavoritos.innerText = favoritos.length;
+        }
+
+        buscadorProductos.addEventListener("input", function() {
+            textoBusqueda = buscadorProductos.value.trim().toLowerCase();
+            renderizarCatalogo();
+        });
+
+        botonesFiltro.forEach(function(btn) {
+            btn.addEventListener("click", function() {
+                botonesFiltro.forEach(function(b) { b.classList.remove("activo"); });
+                btn.classList.add("activo");
+                categoriaActiva = btn.getAttribute("data-cat");
+                renderizarCatalogo();
+            });
+        });
+
+        btnSoloFavoritos.addEventListener("click", function() {
+            soloFavoritos = !soloFavoritos;
+            btnSoloFavoritos.classList.toggle("activo", soloFavoritos);
+            btnSoloFavoritos.innerText = soloFavoritos ? "Ver Todos" : "Solo Favoritos";
+            renderizarCatalogo();
+        });
+
+        gridProductos.addEventListener("click", function(e) {
+            const id = e.target.getAttribute("data-id");
+            if (!id) return;
+
+            if (e.target.classList.contains("btn-fav")) {
+                if (favoritos.includes(id)) {
+                    favoritos = favoritos.filter(function(f) { return f !== id; });
+                    mostrarNotificacion("Producto eliminado de favoritos.");
+                } else {
+                    favoritos.push(id);
+                    mostrarNotificacion("Producto guardado en favoritos.");
+                }
+                localStorage.setItem("fitstyle_favoritos", JSON.stringify(favoritos));
+                renderizarCatalogo();
+            }
+
+            if (e.target.classList.contains("btn-agregar")) {
+                const card = e.target.closest(".card");
+                const talla = card.querySelector(".select-talla").value;
+                const prod = productosBase.find(function(p) { return p.id === id; });
+                const key = id + "_" + talla;
+                const existente = carrito.find(function(item) { return item.key === key; });
+
+                if (existente) {
+                    existente.cantidad++;
+                } else {
+                    carrito.push({
+                        key: key,
+                        id: prod.id,
+                        nombre: prod.nombre,
+                        talla: talla,
+                        precio: prod.precio,
+                        cantidad: 1
+                    });
+                }
+
+                localStorage.setItem("fitstyle_carrito", JSON.stringify(carrito));
+                actualizarCarrito();
+                renderizarCatalogo();
+                mostrarNotificacion("Agregado: " + prod.nombre + " (Talla " + talla + ").");
+            }
+
+            if (e.target.classList.contains("btn-eliminar")) {
+                const card = e.target.closest(".card");
+                const talla = card.querySelector(".select-talla").value;
+                const key = id + "_" + talla;
+                let indice = carrito.findIndex(function(item) { return item.key === key; });
+
+                if (indice === -1) {
+                    indice = carrito.findIndex(function(item) { return item.id === id; });
+                }
+
+                if (indice !== -1) {
+                    carrito[indice].cantidad--;
+                    if (carrito[indice].cantidad <= 0) {
+                        carrito.splice(indice, 1);
+                    }
+                    localStorage.setItem("fitstyle_carrito", JSON.stringify(carrito));
+                    actualizarCarrito();
+                    renderizarCatalogo();
+                    mostrarNotificacion("Artículo descontado del carrito.");
+                }
+            }
+        });
+
+        const contadorTotal = document.getElementById("contador");
+        const navContador = document.getElementById("navContador");
+        const mensajeCarritoVacio = document.getElementById("mensajeCarritoVacio");
+        const listaCarrito = document.getElementById("listaCarrito");
+        const subtotalCarrito = document.getElementById("subtotalCarrito");
+        const descuentoCarrito = document.getElementById("descuentoCarrito");
+        const totalPagar = document.getElementById("totalPagar");
+
+        function obtenerTotalArticulos() {
+            return carrito.reduce(function(acc, item) { return acc + item.cantidad; }, 0);
+        }
+
+        function actualizarCarrito() {
+            listaCarrito.innerHTML = "";
+            let subtotal = 0;
+            const totalArticulos = obtenerTotalArticulos();
+
+            carrito.forEach(function(item) {
+                const subProducto = item.precio * item.cantidad;
+                subtotal += subProducto;
+
+                const filaItem = document.createElement("div");
+                filaItem.className = "item-carrito-drawer";
+                filaItem.innerHTML =
+                    "<div class='item-carrito-info'>" +
+                        "<strong>" + item.nombre + "</strong>" +
+                        "<span>Talla: " + item.talla + " &bull; Cant: " + item.cantidad + " x $" + item.precio.toFixed(2) + "</span>" +
+                        "<span class='item-carrito-sub'>Subtotal: $" + subProducto.toFixed(2) + " MXN</span>" +
+                    "</div>" +
+                    "<button type='button' class='btn-chico btn-eliminar btn-quitar-fila' data-key='" + item.key + "'>Quitar</button>";
+
+                listaCarrito.appendChild(filaItem);
+            });
+
+            if (totalArticulos === 0) {
+                mensajeCarritoVacio.style.display = "block";
+                listaCarrito.style.display = "none";
+            } else {
+                mensajeCarritoVacio.style.display = "none";
+                listaCarrito.style.display = "flex";
+            }
+
+            const descuento = (descuentoActivo && subtotal > 0) ? subtotal * 0.20 : 0;
+            const total = subtotal - descuento;
+
+            contadorTotal.innerText = totalArticulos;
+            navContador.innerText = totalArticulos;
+            subtotalCarrito.innerText = "$" + subtotal.toFixed(2) + " MXN";
+            descuentoCarrito.innerText = "-$" + descuento.toFixed(2) + " MXN";
+            totalPagar.innerText = "$" + total.toFixed(2) + " MXN";
+        }
+
+        listaCarrito.addEventListener("click", function(e) {
+            if (e.target.classList.contains("btn-quitar-fila")) {
+                const key = e.target.getAttribute("data-key");
+                carrito = carrito.filter(function(item) { return item.key !== key; });
+                localStorage.setItem("fitstyle_carrito", JSON.stringify(carrito));
+                actualizarCarrito();
+                renderizarCatalogo();
+                mostrarNotificacion("Producto eliminado del carrito.");
+            }
+        });
+
+        const inputCupon = document.getElementById("inputCupon");
+        const btnAplicarCupon = document.getElementById("btnAplicarCupon");
+        const mensajeCupon = document.getElementById("mensajeCupon");
+
+        btnAplicarCupon.addEventListener("click", function() {
+            const codigo = inputCupon.value.trim().toUpperCase();
+            if (codigo === "RUN20") {
+                descuentoActivo = true;
+                mensajeCupon.innerText = "Cupón RUN20 aplicado (20% de descuento).";
+                mensajeCupon.style.color = "green";
+                mostrarNotificacion("Cupón RUN20 aplicado (20% OFF).");
+            } else {
+                descuentoActivo = false;
+                mensajeCupon.innerText = "Código no válido. Usa RUN20.";
+                mensajeCupon.style.color = "red";
+            }
+            actualizarCarrito();
+        });
+
+        const formDireccion = document.getElementById("formDireccion");
+        const respuestaDireccion = document.getElementById("respuestaDireccion");
+        const listaDirecciones = document.getElementById("listaDirecciones");
+        const sinDirecciones = document.getElementById("sinDirecciones");
+        const selectDireccionGuardada = document.getElementById("selectDireccionGuardada");
+        const direccionEnvioInput = document.getElementById("direccionEnvio");
+
+        function renderizarDirecciones() {
+            listaDirecciones.innerHTML = "";
+            selectDireccionGuardada.innerHTML = "<option value=''>-- Seleccionar dirección guardada --</option>";
+
+            if (direcciones.length === 0) {
+                sinDirecciones.style.display = "block";
+            } else {
+                sinDirecciones.style.display = "none";
+            }
+
+            direcciones.forEach(function(dir, index) {
+                const textoCompleto = dir.calle + ", Col. " + dir.colonia + ", " + dir.municipio + ", " + dir.pais + ", CP " + dir.cp;
+
+                const tarjetaDir = document.createElement("div");
+                tarjetaDir.className = "item-guardado";
+                tarjetaDir.innerHTML =
+                    "<div>" +
+                        "<strong>" + dir.alias + "</strong>" +
+                        "<p>" + textoCompleto + "</p>" +
+                        "<small>Ref: " + dir.referencias + "</small>" +
+                    "</div>" +
+                    "<button type='button' class='btn-chico btn-eliminar btn-borrar-dir' data-index='" + index + "'>Eliminar</button>";
+                listaDirecciones.appendChild(tarjetaDir);
+
+                const opt = document.createElement("option");
+                opt.value = textoCompleto;
+                opt.innerText = dir.alias + " - " + textoCompleto;
+                selectDireccionGuardada.appendChild(opt);
+            });
+        }
+
+        formDireccion.addEventListener("submit", function(e) {
+            e.preventDefault();
+            const alias = document.getElementById("dirAlias").value.trim();
+            const pais = document.getElementById("dirPais").value.trim();
+            const cp = document.getElementById("dirCP").value.trim();
+            const municipio = document.getElementById("dirMunicipio").value.trim();
+            const colonia = document.getElementById("dirColonia").value.trim();
+            const calle = document.getElementById("dirCalle").value.trim();
+            const referencias = document.getElementById("dirRef").value.trim();
+
+            if (alias === "" || pais === "" || municipio === "" || colonia === "" || calle === "") {
+                respuestaDireccion.innerText = "Completa todos los campos obligatorios de la dirección.";
+                respuestaDireccion.style.color = "red";
+            } else if (cp.length !== 5 || isNaN(cp)) {
+                respuestaDireccion.innerText = "El Código Postal debe tener 5 dígitos numéricos.";
+                respuestaDireccion.style.color = "red";
+            } else {
+                direcciones.push({
+                    alias: alias,
+                    pais: pais,
+                    cp: cp,
+                    municipio: municipio,
+                    colonia: colonia,
+                    calle: calle,
+                    referencias: referencias || "Sin referencias"
+                });
+                localStorage.setItem("fitstyle_direcciones", JSON.stringify(direcciones));
+                renderizarDirecciones();
+                respuestaDireccion.innerText = "Dirección '" + alias + "' guardada correctamente.";
+                respuestaDireccion.style.color = "green";
+                mostrarNotificacion("Nueva dirección guardada: " + alias + ".");
+                formDireccion.reset();
+                document.getElementById("dirPais").value = "México";
+            }
+        });
+
+        listaDirecciones.addEventListener("click", function(e) {
+            if (e.target.classList.contains("btn-borrar-dir")) {
+                const idx = parseInt(e.target.getAttribute("data-index"));
+                direcciones.splice(idx, 1);
+                localStorage.setItem("fitstyle_direcciones", JSON.stringify(direcciones));
+                renderizarDirecciones();
+                mostrarNotificacion("Dirección eliminada.");
+            }
+        });
+
+        selectDireccionGuardada.addEventListener("change", function() {
+            if (selectDireccionGuardada.value !== "") {
+                direccionEnvioInput.value = selectDireccionGuardada.value;
+            }
+        });
+
+        const btnMostrarPago = document.getElementById("btnMostrarPago");
+        const btnMostrarCancelar = document.getElementById("btnMostrarCancelar");
+        const formPago = document.getElementById("formPago");
+        const formCancelar = document.getElementById("formCancelar");
+        const respuestaPago = document.getElementById("respuestaPago");
+        const respuestaCancelar = document.getElementById("respuestaCancelar");
+
+        btnMostrarPago.addEventListener("click", function() {
+            formPago.style.display = (formPago.style.display === "block") ? "none" : "block";
+            formCancelar.style.display = "none";
+        });
+
+        btnMostrarCancelar.addEventListener("click", function() {
+            formCancelar.style.display = (formCancelar.style.display === "block") ? "none" : "block";
+            formPago.style.display = "none";
+        });
+
+        function renderizarPedidosYEstadisticas() {
+            const listaPedidos = document.getElementById("listaPedidos");
+            const tablaPedidos = document.getElementById("tablaPedidos");
+            const sinPedidos = document.getElementById("sinPedidos");
+
+            listaPedidos.innerHTML = "";
+            let activos = 0;
+            let cancelados = 0;
+            let montoTotal = 0;
+
+            pedidos.forEach(function(ped) {
+                if (ped.estado === "Activo") {
+                    activos++;
+                    montoTotal += ped.total;
+                } else {
+                    cancelados++;
+                }
+
+                const claseEstado = (ped.estado === "Activo") ? "estado-activo" : "estado-cancelado";
+                listaPedidos.innerHTML +=
+                    "<tr>" +
+                        "<td><strong>" + ped.folio + "</strong></td>" +
+                        "<td>" + ped.fecha + "</td>" +
+                        "<td>" + ped.articulos + "</td>" +
+                        "<td>$" + ped.total.toFixed(2) + " MXN</td>" +
+                        "<td><span class='" + claseEstado + "'>" + ped.estado + "</span></td>" +
+                    "</tr>";
+            });
+
+            document.getElementById("statTotalPedidos").innerText = pedidos.length;
+            document.getElementById("statActivos").innerText = activos;
+            document.getElementById("statCancelados").innerText = cancelados;
+            document.getElementById("statMontoTotal").innerText = "$" + montoTotal.toFixed(0);
+
+            if (pedidos.length === 0) {
+                sinPedidos.style.display = "block";
+                tablaPedidos.style.display = "none";
+            } else {
+                sinPedidos.style.display = "none";
+                tablaPedidos.style.display = "table";
+            }
+        }
+
+        formPago.addEventListener("submit", function(evento) {
+            evento.preventDefault();
+
+            const direccion = direccionEnvioInput.value.trim();
+            const tarjeta = document.getElementById("numTarjeta").value.trim();
+            const vigencia = document.getElementById("vigencia").value.trim();
+            const cvv = document.getElementById("cvv").value.trim();
+
+            if (obtenerTotalArticulos() === 0) {
+                respuestaPago.innerText = "Agrega al menos un producto al carrito antes de pagar.";
+                respuestaPago.style.color = "red";
+            } else if (direccion.length < 8) {
+                respuestaPago.innerText = "Ingresa o selecciona una dirección de envío válida.";
+                respuestaPago.style.color = "red";
+            } else if (tarjeta.length !== 16 || isNaN(tarjeta)) {
+                respuestaPago.innerText = "El número de tarjeta debe tener 16 dígitos.";
+                respuestaPago.style.color = "red";
+            } else if (vigencia.length < 4 || cvv.length !== 3 || isNaN(cvv)) {
+                respuestaPago.innerText = "Verifica la vigencia (MM/AA) y el CVV de 3 dígitos.";
+                respuestaPago.style.color = "red";
+            } else {
+                const folioGenerado = "FS-" + Math.floor(1000 + Math.random() * 9000);
+                const subtotal = carrito.reduce(function(acc, i) { return acc + (i.precio * i.cantidad); }, 0);
+                const totalFinal = descuentoActivo ? subtotal * 0.80 : subtotal;
+                const resumenItems = carrito.map(function(i) {
+                    return i.cantidad + "x " + i.nombre + " (" + i.talla + ")";
+                }).join(", ");
+
+                pedidos.unshift({
+                    folio: folioGenerado,
+                    fecha: new Date().toLocaleDateString("es-MX"),
+                    articulos: resumenItems,
+                    direccion: direccion,
+                    total: totalFinal,
+                    estado: "Activo"
+                });
+
+                localStorage.setItem("fitstyle_pedidos", JSON.stringify(pedidos));
+
+                respuestaPago.innerText = "Pago realizado con éxito. Folio registrado: " + folioGenerado + ".";
+                respuestaPago.style.color = "green";
+                mostrarNotificacion("Compra confirmada. Folio: " + folioGenerado);
+
+                carrito = [];
+                descuentoActivo = false;
+                inputCupon.value = "";
+                mensajeCupon.innerText = "";
+                localStorage.setItem("fitstyle_carrito", JSON.stringify(carrito));
+
+                actualizarCarrito();
+                renderizarCatalogo();
+                renderizarPedidosYEstadisticas();
+                formPago.reset();
+            }
+        });
+
+        formCancelar.addEventListener("submit", function(evento) {
+            evento.preventDefault();
+
+            const folio = document.getElementById("folio").value.trim().toUpperCase();
+            const correoCompra = document.getElementById("correoCompra").value.trim();
+            const telefono = document.getElementById("telefono").value.trim();
+            const motivo = document.getElementById("motivo").value.trim();
+
+            const pedidoEncontrado = pedidos.find(function(p) { return p.folio === folio; });
+
+            if (folio === "") {
+                respuestaCancelar.innerText = "Por favor ingresa el número de folio.";
+                respuestaCancelar.style.color = "red";
+            } else if (!pedidoEncontrado) {
+                respuestaCancelar.innerText = "No existe ningún pedido registrado con el folio " + folio + ".";
+                respuestaCancelar.style.color = "red";
+            } else if (pedidoEncontrado.estado === "Cancelado") {
+                respuestaCancelar.innerText = "El pedido " + folio + " ya había sido cancelado anteriormente.";
+                respuestaCancelar.style.color = "red";
+            } else if (!correoCompra.includes("@")) {
+                respuestaCancelar.innerText = "Ingresa un correo electrónico válido.";
+                respuestaCancelar.style.color = "red";
+            } else if (telefono.length < 10 || isNaN(telefono)) {
+                respuestaCancelar.innerText = "El número de teléfono debe tener 10 dígitos.";
+                respuestaCancelar.style.color = "red";
+            } else if (motivo.length < 5) {
+                respuestaCancelar.innerText = "Escribe el motivo de la cancelación.";
+                respuestaCancelar.style.color = "red";
+            } else {
+                pedidoEncontrado.estado = "Cancelado";
+                pedidoEncontrado.motivoCancelacion = motivo;
+                localStorage.setItem("fitstyle_pedidos", JSON.stringify(pedidos));
+
+                renderizarPedidosYEstadisticas();
+                respuestaCancelar.innerText = "Compra " + folio + " cancelada. Se envió correo de confirmación y ticket de devolución.";
+                respuestaCancelar.style.color = "green";
+                mostrarNotificacion("Pedido " + folio + " marcado como Cancelado.");
+                formCancelar.reset();
+            }
+        });
+
+        const btnImagen = document.getElementById("btnImagen");
+        const imagen = document.getElementById("imagen");
+        const imagenes = ["img/img2.png", "img/img1.png", "img/img3.png"];
+        let indiceImagen = 0;
+
+        btnImagen.addEventListener("click", function() {
+            imagen.classList.add("cambiando");
+            setTimeout(function() {
+                indiceImagen = (indiceImagen + 1) % imagenes.length;
+                imagen.src = imagenes[indiceImagen];
+                imagen.classList.remove("cambiando");
+            }, 250);
+        });
+
+        const btnOcultar = document.getElementById("btnOcultar");
+        const texto = document.getElementById("texto");
+
+        btnOcultar.addEventListener("click", function() {
+            if (texto.style.display === "none") {
+                texto.style.display = "block";
+                btnOcultar.innerText = "Ocultar";
+            } else {
+                texto.style.display = "none";
+                btnOcultar.innerText = "Mostrar";
+            }
+        });
+
+        const formulario = document.getElementById("formulario");
+        const respuesta = document.getElementById("respuesta");
+
+        formulario.addEventListener("submit", function(evento) {
+            evento.preventDefault();
+            const nombre = document.getElementById("nombre").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const mensaje = document.getElementById("mensaje").value.trim();
+
+            if (nombre.length < 3) {
+                respuesta.innerText = "El nombre debe tener al menos 3 letras.";
+                respuesta.style.color = "red";
+            } else if (email === "" || mensaje === "") {
+                respuesta.innerText = "Por favor completa tu correo y mensaje.";
+                respuesta.style.color = "red";
+            } else {
+                respuesta.innerText = "Bienvenido, " + nombre + ". Tu mensaje fue enviado.";
+                respuesta.style.color = "green";
+                mostrarNotificacion("Mensaje enviado al administrador.");
+                formulario.reset();
+            }
+        });
+
+        const navCuenta = document.getElementById("navCuenta");
+        const tituloCuenta = document.getElementById("tituloCuenta");
+        const formLogin = document.getElementById("formLogin");
+        const formRegistro = document.getElementById("formRegistro");
+        const btnMostrarRegistro = document.getElementById("btnMostrarRegistro");
+        const btnMostrarLogin = document.getElementById("btnMostrarLogin");
+        const respuestaLogin = document.getElementById("respuestaLogin");
+        const respuestaRegistro = document.getElementById("respuestaRegistro");
+
+        const usuarioGuardado = localStorage.getItem("fitstyle_usuario");
+        if (usuarioGuardado) {
+            navCuenta.innerText = "Hola, " + usuarioGuardado;
+        }
+
+        btnMostrarRegistro.addEventListener("click", function() {
+            formLogin.style.display = "none";
+            formRegistro.style.display = "block";
+            tituloCuenta.innerText = "Registrarse";
+        });
+
+        btnMostrarLogin.addEventListener("click", function() {
+            formRegistro.style.display = "none";
+            formLogin.style.display = "block";
+            tituloCuenta.innerText = "Iniciar Sesión";
+        });
+
+        formLogin.addEventListener("submit", function(evento) {
+            evento.preventDefault();
+            const correo = document.getElementById("correoLogin").value.trim();
+            const pass = document.getElementById("passLogin").value.trim();
+
+            if (!correo.includes("@")) {
+                respuestaLogin.innerText = "Ingresa un correo electrónico válido.";
+                respuestaLogin.style.color = "red";
+            } else if (pass.length < 6) {
+                respuestaLogin.innerText = "La contraseña debe tener al menos 6 caracteres.";
+                respuestaLogin.style.color = "red";
+            } else {
+                const aliasUsuario = correo.split("@")[0];
+                localStorage.setItem("fitstyle_usuario", aliasUsuario);
+                respuestaLogin.innerText = "Inicio de sesión exitoso. Bienvenido, " + aliasUsuario + ".";
+                respuestaLogin.style.color = "green";
+                navCuenta.innerText = "Hola, " + aliasUsuario;
+                mostrarNotificacion("Sesión iniciada como " + aliasUsuario + ".");
+                formLogin.reset();
+            }
+        });
+
+        formRegistro.addEventListener("submit", function(evento) {
+            evento.preventDefault();
+            const nombre = document.getElementById("regNombre").value.trim();
+            const correo = document.getElementById("regCorreo").value.trim();
+            const edad = parseInt(document.getElementById("regEdad").value);
+            const region = document.getElementById("regRegion").value.trim();
+            const pass = document.getElementById("regPass").value.trim();
+
+            if (nombre.length < 3) {
+                respuestaRegistro.innerText = "Ingresa un nombre válido (mínimo 3 letras).";
+                respuestaRegistro.style.color = "red";
+            } else if (!correo.includes("@")) {
+                respuestaRegistro.innerText = "Ingresa un correo electrónico válido.";
+                respuestaRegistro.style.color = "red";
+            } else if (isNaN(edad) || edad < 18) {
+                respuestaRegistro.innerText = "Debes ser mayor de 18 años para registrarte.";
+                respuestaRegistro.style.color = "red";
+            } else if (region === "" || pass.length < 6) {
+                respuestaRegistro.innerText = "Completa tu región y una contraseña de mínimo 6 caracteres.";
+                respuestaRegistro.style.color = "red";
+            } else {
+                localStorage.setItem("fitstyle_usuario", nombre);
+                respuestaRegistro.innerText = "Registro exitoso. Bienvenido, " + nombre + ".";
+                respuestaRegistro.style.color = "green";
+                navCuenta.innerText = "Hola, " + nombre;
+                mostrarNotificacion("Cuenta registrada para " + nombre + ".");
+                formRegistro.reset();
+            }
+        });
+
+        renderizarCatalogo();
+        renderizarDirecciones();
+        actualizarCarrito();
+        renderizarPedidosYEstadisticas();
+    </script>
+
+</body>
+</html>
