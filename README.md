@@ -7,17 +7,17 @@ Autor: Luis Amauri Alejandres Miranda
 
 Repositorio: https://github.com/Luis-cloud12/Proyecto_TiendaDeportes
 
-Sitio en producción: 
+Sitio en producción: https://amauryproyecto.ohmdail.com
 
 Tecnologías Utilizadas
 
-HTML5: Estructuración semántica de secciones (header, nav, aside, main, section, article, table, form, footer) y atributos personalizados data-*.
+HTML5: Estructuración semántica de secciones (header, nav, aside, main, section, article, table, form, footer) y atributos personalizados data.
 
 CSS3: Maquetación responsiva con CSS Grid y Flexbox, variables nativas en :root, tema claro/oscuro (body.dark), transiciones suaves para el panel lateral y consultas @media para computadoras, tabletas y teléfonos móviles.
 
 JavaScript (ES6+): Renderizado dinámico del catálogo, búsqueda y filtrado en tiempo real, gestión del carrito en pantalla lateral, cálculo automático de subtotales y cupones, validaciones de formularios, notificaciones flotantes y persistencia de datos mediante localStorage.
 
-Git y GitHub: Control de versiones y alojamiento del código fuente.
+GitHub: Control de versiones y alojamiento del código fuente.
 
 Funcionalidades Implementadas (Segunda Etapa)
 
