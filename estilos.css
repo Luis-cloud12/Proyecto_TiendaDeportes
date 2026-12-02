@@ -843,3 +843,25 @@ body.dark .btn-eliminar:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* Evita que cualquier elemento ensanche la página en móvil */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  /* Permite deslizar la tabla horizontalmente dentro de su tarjeta sin salirse */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  th, td {
+    padding: 8px 6px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+}
