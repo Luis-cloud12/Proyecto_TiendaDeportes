@@ -7,7 +7,7 @@ Autor: Luis Amauri Alejandres Miranda
 
 Repositorio: https://github.com/Luis-cloud12/Proyecto_TiendaDeportes
 
-Sitio en producción:  http://amauryproyecto.ohmdail.com
+Sitio en producción:  https://proyectotiendadeportes.vercel.app/
 
 Tecnologías Utilizadas
 
